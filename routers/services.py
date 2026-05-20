@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
-from app.database import get_db
-from app.models import Service
-from app.schemas import ServiceResponse
+from database import get_db
+from models import Service
+from schemas import ServiceResponse
 from typing import List
 
 router = APIRouter(prefix="/api/services", tags=["services"])
