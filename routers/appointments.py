@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_
-from app.database import get_db
-from app.models import Appointment, Doctor, Service, UserRole
-from app.schemas import AppointmentCreate, AppointmentResponse
-from app.auth import get_current_user
+from database import get_db
+from models import Appointment, Doctor, Service, UserRole
+from schemas import AppointmentCreate, AppointmentResponse
+from auth import get_current_user
 from typing import List
 from datetime import datetime
 
@@ -58,17 +58,14 @@ async def create_appointment(
 
 @router.get("/", response_model=List[AppointmentResponse])
 async def get_my_appointments(
-        current_user=Depends(get_current_user),
-        db: AsyncSession = Depends(get_db),
-        only_future: bool = True
+    current_user = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
 ):
     """Получить записи текущего пользователя"""
-    query = select(Appointment).where(Appointment.patient_id == current_user.id)
-    if only_future:
-        query = query.where(Appointment.appointment_time >= datetime.now())
-    query = query.order_by(Appointment.appointment_time)
-
-    result = await db.execute(query)
+    # current_user.id уже будет int
+    result = await db.execute(
+        select(Appointment).where(Appointment.patient_id == current_user.id)
+    )
     appointments = result.scalars().all()
     return appointments
 

@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
-from app.database import get_db
-from app.models import Doctor
-from app.schemas import DoctorResponse
+from database import get_db
+from models import Doctor
+from schemas import DoctorResponse
 from typing import List
 
 router = APIRouter(prefix="/api/doctors", tags=["doctors"])
