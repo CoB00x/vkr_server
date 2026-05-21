@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from database import init_db
-from routers import auth, doctors, appointments, services
+from routers import auth, doctors, appointments, services, booking
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -34,6 +34,8 @@ app.include_router(auth.router)
 app.include_router(doctors.router)
 app.include_router(appointments.router)
 app.include_router(services.router)
+app.include_router(booking.router)
+
 
 @app.get("/")
 async def root():
