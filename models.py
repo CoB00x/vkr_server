@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, DateTime, Text, Enum, Boolean, Numeric, ForeignKey, Time
+from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from database import Base
 import enum
@@ -38,7 +39,7 @@ class Doctor(Base):
     full_name = Column(String(255), nullable=False)
     specialization = Column(String(255), nullable=False)
     experience_years = Column(Integer)
-
+    services = relationship("Service", secondary="doctor_services", viewonly=True)
 
 class Service(Base):
     __tablename__ = "services"
@@ -61,4 +62,13 @@ class Appointment(Base):
     appointment_time = Column(DateTime, nullable=False)
     status = Column(Enum(AppointmentStatus), default=AppointmentStatus.active)
     doctor_notes = Column(Text)
+    created_at = Column(DateTime, server_default=func.now())
+
+
+class DoctorService(Base):
+    __tablename__ = "doctor_services"
+
+    id = Column(Integer, primary_key=True)
+    doctor_id = Column(Integer, ForeignKey("doctors.id", ondelete="CASCADE"), nullable=False)
+    service_id = Column(Integer, ForeignKey("services.id", ondelete="CASCADE"), nullable=False)
     created_at = Column(DateTime, server_default=func.now())

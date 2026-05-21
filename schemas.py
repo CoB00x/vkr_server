@@ -80,3 +80,20 @@ class AppointmentResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+# Добавьте в конец файла schemas.py
+
+class AvailableSlot(BaseModel):
+    doctor_id: int
+    doctor_name: str
+    start_time: datetime
+    end_time: datetime
+    service_id: int
+    service_name: str
+    service_price: float
+    service_duration: int
+
+class BookAppointmentRequest(BaseModel):
+    doctor_id: int
+    service_id: int
+    appointment_time: datetime
